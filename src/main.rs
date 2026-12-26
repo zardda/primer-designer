@@ -36,7 +36,7 @@ enum ExportFormat {
 }
 
 #[derive(Parser)]
-#[command(name = "primer-designer", version = "2.0", about = "敲除引物 (1F–8R) 与回补点突变引物设计工具 (Rust 版)")]
+#[command(name = "primer-designer", version = "3.0", about = "敲除引物 (1F–8R) 与回补点突变引物设计工具 (Rust 版)")]
 struct Cli {
     /// 数据目录（默认自动检测当前目录或可执行文件所在目录）
     #[arg(long, global = true)]

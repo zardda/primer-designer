@@ -1,8 +1,8 @@
 [package]
 name = "primer-designer"
-version = "2.0.0"
+version = "3.0.0"
 edition = "2021"
-description = "Knockout (1F-8R) and overlap-extension point-mutation primer designer with custom genome/annotation management"
+description = "Knockout (1F-8R) and overlap-extension point-mutation primer designer with native egui desktop UI and custom genome/annotation management"
 
 [lib]
 name = "primer_designer"
@@ -23,19 +23,20 @@ base64 = "0.22"
 chrono = { version = "0.4", features = ["serde"] }
 clap = { version = "4", features = ["derive"] }
 csv = "1"
+eframe = "0.31"
+egui = "0.31"
 flate2 = "1"
 indexmap = { version = "2", features = ["serde"] }
 memchr = "2"
 open = "5"
 regex = "1"
+resvg = "0.45"
 rfd = "0.18"
 rust_xlsxwriter = "0.80"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tao = "0.38"
 tokio = { version = "1", features = ["full"] }
 unicode-width = "0.2"
-wry = "0.58"
 
 [build-dependencies]
 cc = "1"

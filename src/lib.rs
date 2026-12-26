@@ -9,3 +9,4 @@ pub mod report;
 pub mod schematic;
 pub mod server;
 pub mod thermo;
+pub mod ui;

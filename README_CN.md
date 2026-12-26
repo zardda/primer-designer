@@ -1,4 +1,4 @@
-# 基因敲除与点突变引物设计工具 v2.0
+# 基因敲除与点突变引物设计工具 v3.0
 
 [English](README.md) | 简体中文
 
@@ -13,10 +13,10 @@
 本项目是对开源工具 [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer) 的 **Rust v2.0 重构版**，在保持与原版引物设计规则及热力学口径一致的前提下，完成了以下升级：
 
 - **纯 Rust + 静态内置 `libprimer3`**：通过 `cc` 在编译期静态链接 `vendor/libprimer3/`（`primer3 2.4.0` 的 `oligotm` / `thal`），无需 Python 运行环境，同时提供 `--backend pure` 纯 Rust 热力学计算回退模式。
-- **独立桌面窗口应用**：基于 `tao` + `wry` + `rfd` 构建原生桌面窗口（Windows 使用系统 Edge WebView2，macOS 使用系统 WKWebView），无需打开外部浏览器或命令行黑框，并支持原生「另存为」与「浏览」文件对话框。
+- **原生 `egui` 独立桌面窗口应用**：基于 `eframe` / `egui` + `resvg` + `rfd` 构建跨平台原生桌面窗口（无需 WebView2 / WKWebView 运行时），内置浅色/深色主题切换、中文字体渲染、高清模式图预览缩放以及原生「另存为」与「浏览」文件对话框。
 - **自定义基因组与注释管理**：内置禾谷镰孢菌（*Fusarium graminearum* PH-1，6 条染色体，17,189 个基因）；新增 Web UI、REST API、CLI 与 Rust 库接口，支持通过「上传文件」或「本地路径」添加自定义 FASTA（`.fa` / `.fasta` / `.fna` / `.gz`）与 GFF3 / GTF（明文或 `.gz`）文件。
 - **跨平台打包支持**：
-  - **Windows x64**：Inno Setup 安装包（`PrimerDesigner-2.0.0-Windows-x64-Setup.exe`）。
+  - **Windows x64**：Inno Setup 安装包（`PrimerDesigner-3.0.0-Windows-x64-Setup.exe`）。
   - **macOS Apple Silicon（M 芯片 / `aarch64-apple-darwin`）**：提供 `.dmg` 与 `.pkg` 构建脚本（[`installer/macos/build_macos_dmg.sh`](installer/macos/build_macos_dmg.sh)）及 GitHub Actions 自动构建工作流（[`.github/workflows/build-installers.yml`](.github/workflows/build-installers.yml)）。
 
 ## 2. 核心功能
@@ -34,8 +34,8 @@
 
 前往 [GitHub Releases](https://github.com/zardda/primer-designer/releases) 下载对应平台安装包：
 
-- **Windows x64**：下载并运行 `PrimerDesigner-2.0.0-Windows-x64-Setup.exe` 完成安装，双击桌面或开始菜单中的「敲除引物设计工具」启动。
-- **macOS Apple Silicon（M 芯片）**：下载并安装 `PrimerDesigner-2.0.0-macOS-arm64.dmg` 或 `PrimerDesigner-2.0.0-macOS-arm64.pkg`。
+- **Windows x64**：下载并运行 `PrimerDesigner-3.0.0-Windows-x64-Setup.exe` 完成安装，双击桌面或开始菜单中的「敲除引物设计工具」启动。
+- **macOS Apple Silicon（M 芯片）**：下载并安装 `PrimerDesigner-3.0.0-macOS-arm64.dmg` 或 `PrimerDesigner-3.0.0-macOS-arm64.pkg`。
 
 ### 命令行模式（CLI）
 

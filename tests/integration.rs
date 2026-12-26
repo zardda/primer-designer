@@ -254,3 +254,30 @@ fn test_genome_registry_lifecycle() {
 
     let _ = fs::remove_dir_all(&app_dir);
 }
+
+#[test]
+fn test_svg_to_png_rendering() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let fa = root.join("data").join("genome.fa.gz");
+    let ann = root.join("data").join("ann.gff3.gz");
+    let cfg = Config::load_from_dir(root).unwrap();
+    let ds = GenomeDataset::load(&fa, &ann).unwrap();
+    let thermo = ThermoCalc::new(ThermoBackend::Pure);
+
+    let g = ds.genes.get("FG2G33560").expect("FG2G33560 not found");
+    let r = design_gene(&ds, g, &cfg, &thermo, "FG2G33560", Some("HTK"), &HashSet::new()).unwrap();
+    let ko_svg = build_outcome_svg(&primer_designer::engine::DesignOutcome::Ok(r.clone()));
+    let ko_png = primer_designer::ui::fonts::render_svg_to_png(&ko_svg, 2.0).unwrap();
+    assert!(ko_png.starts_with(b"\x89PNG\r\n\x1a\n"));
+
+    let mr = design_mutations(&ds, &cfg, &thermo, "FG2G33560", "125C>G", None, Some(&r.primers)).unwrap();
+    let mut_png = primer_designer::ui::fonts::render_svg_to_png(&mr.svg, 2.0).unwrap();
+    assert!(mut_png.starts_with(b"\x89PNG\r\n\x1a\n"));
+
+    if let Ok(out_path) = std::env::var("VERIFY_KO_PNG_OUT") {
+        let _ = fs::write(out_path, &ko_png);
+    }
+    if let Ok(out_path) = std::env::var("VERIFY_MUT_PNG_OUT") {
+        let _ = fs::write(out_path, &mut_png);
+    }
+}

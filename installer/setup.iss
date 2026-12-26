@@ -1,7 +1,7 @@
-﻿; Inno Setup 6 Installer Script for Primer Designer v2.0 (Rust Desktop App)
+﻿; Inno Setup 6 Installer Script for Primer Designer v3.0 (Rust Native egui Desktop App)
 #define MyAppName "敲除引物设计工具"
-#define MyAppVersion "2.0.0"
-#define MyAppVerName "敲除引物设计工具 v2.0"
+#define MyAppVersion "3.0.0"
+#define MyAppVerName "敲除引物设计工具 v3.0"
 #define MyAppPublisher "Primer Designer"
 #define MyAppExeName "primer-designer-gui.exe"
 
@@ -23,7 +23,7 @@ WizardStyle=modern
 SetupIconFile=..\assets\app.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 OutputDir=..\dist
-OutputBaseFilename=PrimerDesigner-2.0.0-Windows-x64-Setup
+OutputBaseFilename=PrimerDesigner-3.0.0-Windows-x64-Setup
 DisableProgramGroupPage=yes
 CloseApplications=yes
 
@@ -40,7 +40,7 @@ ButtonFinish=完成(&F)
 ButtonBrowse=浏览(&R)...
 ButtonOK=确定
 WelcomeLabel1=欢迎使用 [name] 安装向导
-WelcomeLabel2=此向导将在您的计算机上安装 [name/ver]（Rust 独立桌面版，内置 libprimer3 与禾谷镰孢 PH-1 参考基因组，支持自定义添加任意物种基因组与注释文件）。%n%n建议您在继续之前关闭其他所有应用程序。
+WelcomeLabel2=此向导将在您的计算机上安装 [name/ver]（Rust 原生 egui 独立桌面版，无需 WebView2，内置 libprimer3 与禾谷镰孢 PH-1 参考基因组，支持自定义添加任意物种基因组与注释文件）。%n%n建议您在继续之前关闭其他所有应用程序。
 SelectDirLabel3=安装程序将把 [name] 安装到下列文件夹中。
 SelectDirBrowseLabel=单击“下一步”继续。如果您想选择其他文件夹，请单击“浏览”。
 SelectTasksLabel2=请选择在安装 [name] 期间需要执行的附加任务，然后单击“下一步”。
@@ -75,7 +75,6 @@ Name: "addtopath"; Description: "{cm:AddToPath}"; GroupDescription: "{cm:CliOpti
 [Files]
 Source: "..\primer-designer-gui.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\primer-designer.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\WebView2Loader.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\config.json.example"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\使用说明.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\data\genome.fa.gz"; DestDir: "{app}\data"; Flags: ignoreversion

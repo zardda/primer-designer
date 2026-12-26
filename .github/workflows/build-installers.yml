@@ -32,8 +32,8 @@ jobs:
         with:
           name: PrimerDesigner-macOS-arm64
           path: |
-            dist/PrimerDesigner-2.0.0-macOS-arm64.dmg
-            dist/PrimerDesigner-2.0.0-macOS-arm64.pkg
+            dist/PrimerDesigner-3.0.0-macOS-arm64.dmg
+            dist/PrimerDesigner-3.0.0-macOS-arm64.pkg
 
   build-windows-x64:
     name: Windows x64 (Inno Setup)
@@ -52,8 +52,6 @@ jobs:
           cargo build --release
           Copy-Item target\release\primer-designer-gui.exe . -Force
           Copy-Item target\release\primer-designer.exe . -Force
-          $dll = Get-ChildItem target\release\build -Recurse -Filter "WebView2Loader.dll" | Where-Object { $_.FullName -match "\\x64\\" } | Select-Object -First 1 -ExpandProperty FullName
-          if ($dll) { Copy-Item $dll . -Force }
 
       - name: Compile Inno Setup installer
         run: |
@@ -67,7 +65,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: PrimerDesigner-Windows-x64
-          path: dist/PrimerDesigner-2.0.0-Windows-x64-Setup.exe
+          path: dist/PrimerDesigner-3.0.0-Windows-x64-Setup.exe
 
   release:
     name: Publish GitHub Release
@@ -90,15 +88,15 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           NOTES=$(cat <<'EOF'
-          ## 基因敲除与点突变引物设计工具 v2.0 / Primer Designer v2.0
+          ## 基因敲除与点突变引物设计工具 v3.0 / Primer Designer v3.0
 
-          本项目是对 [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer) 的 Rust v2.0 重构版本，基于 Split-Marker 策略（参考文献：[Goswami, 2012, PMID: 22183659](https://pubmed.ncbi.nlm.nih.gov/22183659/)）。
+          本项目是对 [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer) 的 Rust v3.0 原生 `egui` 桌面端重构版本，基于 Split-Marker 策略（参考文献：[Goswami, 2012, PMID: 22183659](https://pubmed.ncbi.nlm.nih.gov/22183659/)）。
 
-          This is a Rust v2.0 rewrite of [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer) based on the fungal split-marker approach ([Goswami, 2012, PMID: 22183659](https://pubmed.ncbi.nlm.nih.gov/22183659/)).
+          This is a Rust v3.0 native `egui` desktop rewrite of [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer) based on the fungal split-marker approach ([Goswami, 2012, PMID: 22183659](https://pubmed.ncbi.nlm.nih.gov/22183659/)).
 
           ### 安装包 / Installers
-          - **Windows x64**: `PrimerDesigner-2.0.0-Windows-x64-Setup.exe`
-          - **macOS Apple Silicon (M1–M4)**: `PrimerDesigner-2.0.0-macOS-arm64.dmg`（以及可选的 `.pkg` 安装包 `PrimerDesigner-2.0.0-macOS-arm64.pkg`）
+          - **Windows x64**: `PrimerDesigner-3.0.0-Windows-x64-Setup.exe`
+          - **macOS Apple Silicon (M1–M4)**: `PrimerDesigner-3.0.0-macOS-arm64.dmg`（以及可选的 `.pkg` 安装包 `PrimerDesigner-3.0.0-macOS-arm64.pkg`）
             - macOS 首次启动如遇未公证拦截提示，请在「系统设置 → 隐私与安全性」点击「仍要打开」，或在终端运行：`xattr -dr com.apple.quarantine "/Applications/敲除引物设计工具.app"`
           EOF
           )

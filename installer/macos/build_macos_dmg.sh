@@ -13,7 +13,7 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-VERSION="2.0.0"
+VERSION="3.0.0"
 APP_NAME="敲除引物设计工具"
 TARGET="aarch64-apple-darwin"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
@@ -65,7 +65,7 @@ cp -R "${APP_BUNDLE}" "${DMG_STAGE}/"
 ln -s /Applications "${DMG_STAGE}/Applications"
 for attempt in 1 2 3; do
     if hdiutil create \
-        -volname "${APP_NAME} v2.0" \
+        -volname "${APP_NAME} v3.0" \
         -srcfolder "${DMG_STAGE}" \
         -ov \
         -format UDZO \

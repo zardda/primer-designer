@@ -1,22 +1,22 @@
-# Primer Designer v2.0
+# Primer Designer v3.0
 
 English | [简体中文](README_CN.md)
 
 > **Origin Notice**
 >
-> This repository is a **Rust v2.0 rewrite/refactoring** of [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer), implementing the fungal split-marker targeted gene replacement primer design strategy (Reference: [Goswami, 2012, PMID: 22183659](https://pubmed.ncbi.nlm.nih.gov/22183659/)).
+> This repository is a **Rust v3.0 native `egui` rewrite/refactoring** of [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer), implementing the fungal split-marker targeted gene replacement primer design strategy (Reference: [Goswami, 2012, PMID: 22183659](https://pubmed.ncbi.nlm.nih.gov/22183659/)).
 
 ---
 
 ## 1. Origin & Refactoring Highlights
 
-This project is a **Rust v2.0 rewrite/refactoring** of the open-source tool [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer). While preserving exact parity with the original primer design rules and thermodynamic calculations, v2.0 introduces:
+This project is a **Rust v3.0 native `egui` rewrite/refactoring** of the open-source tool [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer). While preserving exact parity with the original primer design rules and thermodynamic calculations, v3.0 introduces:
 
 - **Pure Rust + Statically Linked `libprimer3`**: Compiles `vendor/libprimer3/` (`primer3 2.4.0` `oligotm` / `thal`) statically via `cc` at build time—eliminating any Python runtime dependency—and provides a pure-Rust fallback via `--backend pure`.
-- **Standalone Native Desktop Window App**: Built with `tao`, `wry`, and `rfd` (system Edge WebView2 on Windows, system WKWebView on macOS), featuring native Save As / Browse dialogs with no external browser or console window.
-- **Custom Genome & Annotation Management**: Bundles *Fusarium graminearum* PH-1 (6 chromosomes, 17,189 genes) by default, and adds Web UI, REST API, CLI, and Rust library interfaces to manage custom FASTA (`.fa` / `.fasta` / `.fna` / `.gz`) and GFF3 / GTF (plain or `.gz`) files via file upload or local path.
+- **Native `egui` Standalone Desktop App**: Built with `eframe` / `egui`, `resvg`, and `rfd` (no WebView2 or WKWebView required), featuring light/dark themes, native CJK font rendering, high-DPI SVG/PNG schematic rendering & zoom preview, and native Save As / Browse dialogs.
+- **Custom Genome & Annotation Management**: Bundles *Fusarium graminearum* PH-1 (6 chromosomes, 17,189 genes) by default, and adds GUI, Web UI (`serve`), REST API, CLI, and Rust library interfaces to manage custom FASTA (`.fa` / `.fasta` / `.fna` / `.gz`) and GFF3 / GTF (plain or `.gz`) files.
 - **Cross-Platform Packaging**:
-  - **Windows x64**: Inno Setup installer (`PrimerDesigner-2.0.0-Windows-x64-Setup.exe`).
+  - **Windows x64**: Inno Setup installer (`PrimerDesigner-3.0.0-Windows-x64-Setup.exe`).
   - **macOS Apple Silicon (`aarch64-apple-darwin`)**: `.dmg` & `.pkg` build script ([`installer/macos/build_macos_dmg.sh`](installer/macos/build_macos_dmg.sh)) and GitHub Actions workflow ([`.github/workflows/build-installers.yml`](.github/workflows/build-installers.yml)).
 
 ## 2. Key Features
@@ -34,8 +34,8 @@ This project is a **Rust v2.0 rewrite/refactoring** of the open-source tool [Hai
 
 Download the installer for your platform from [GitHub Releases](https://github.com/zardda/primer-designer/releases):
 
-- **Windows x64**: Download and run `PrimerDesigner-2.0.0-Windows-x64-Setup.exe`, then launch from the Desktop or Start Menu shortcut.
-- **macOS Apple Silicon (M-series)**: Download and install `PrimerDesigner-2.0.0-macOS-arm64.dmg` or `PrimerDesigner-2.0.0-macOS-arm64.pkg`.
+- **Windows x64**: Download and run `PrimerDesigner-3.0.0-Windows-x64-Setup.exe`, then launch from the Desktop or Start Menu shortcut.
+- **macOS Apple Silicon (M-series)**: Download and install `PrimerDesigner-3.0.0-macOS-arm64.dmg` or `PrimerDesigner-3.0.0-macOS-arm64.pkg`.
 
 ### Command-Line Interface (CLI)
 

@@ -5,7 +5,7 @@ use serde_json::Value;
 use std::fs;
 use std::path::Path;
 
-pub const VERSION: &str = "2.0";
+pub const VERSION: &str = "3.0";
 pub const WHEATSCAB_URL: &str = "http://www.wheatscab.com";
 pub const NEIGHBOR_WARN: &str =
     "后续做转化子验证时建议补测邻基因 RT-qPCR 并做目标基因回补实验，以防出现邻基因效应。";
