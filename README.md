@@ -7,7 +7,6 @@ English | [简体中文](README_CN.md)
 > This repository is a **Rust v3.0 native `egui` rewrite/refactoring** of [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer), implementing the fungal split-marker targeted gene replacement primer design strategy (Reference: [Goswami, 2012, PMID: 22183659](https://pubmed.ncbi.nlm.nih.gov/22183659/)).
 
 ---
-
 ## 1. Origin & Refactoring Highlights
 
 This project is a **Rust v3.0 native `egui` rewrite/refactoring** of the open-source tool [HaidonKing/fg-knockout-primer-designer](https://github.com/HaidonKing/fg-knockout-primer-designer). While preserving exact parity with the original primer design rules and thermodynamic calculations, v3.0 introduces:
