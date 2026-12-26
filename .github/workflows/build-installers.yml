@@ -102,9 +102,9 @@ jobs:
             - macOS 首次启动如遇未公证拦截提示，请在「系统设置 → 隐私与安全性」点击「仍要打开」，或在终端运行：`xattr -dr com.apple.quarantine "/Applications/敲除引物设计工具.app"`
           EOF
           )
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" release-assets/* --clobber
-            gh release edit "$TAG" --title "Primer Designer ${TAG}" --notes "$NOTES"
+          if gh release view "$TAG" -R "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber -R "${GITHUB_REPOSITORY}"
+            gh release edit "$TAG" --title "Primer Designer ${TAG}" --notes "$NOTES" -R "${GITHUB_REPOSITORY}"
           else
-            gh release create "$TAG" release-assets/* --title "Primer Designer ${TAG}" --notes "$NOTES"
+            gh release create "$TAG" release-assets/* --title "Primer Designer ${TAG}" --notes "$NOTES" -R "${GITHUB_REPOSITORY}"
           fi
