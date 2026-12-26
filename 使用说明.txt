@@ -1,0 +1,35 @@
+基因敲除与点突变引物设计工具（1F–8R · 回补点突变） v2.0 (Rust 桌面版)
+====================================================================
+
+【怎么用】
+  1. 通过安装程序安装后，双击桌面或开始菜单中的「敲除引物设计工具」即可打开独立窗口。
+     （免安装/绿色运行也可直接双击 primer-designer-gui.exe 或 启动.bat）
+  2. 顶部「当前基因组」默认内置禾谷镰孢 PH-1（6 条染色体，17,189 个基因）。
+     如需设计其他物种，点击「+ 添加 / 管理基因组」，支持：
+       · 上传文件：FASTA（.fa / .fasta / .fna / .gz）+ 注释文件（GFF3 / GTF / .gz）
+       · 本地路径：直接引用本机大文件（可选「浏览…」或复制到工具目录）
+  3. 输入基因号（支持 FG / FGSG 或自定义注释的 ID / 别名，空格或逗号分隔多个）。
+  4. 先选筛选标记盒（HTK 潮霉素 / G418 遗传霉素），再点击「生成引物」。
+  5. 每个基因出一张卡片：顶部为位置模式图，下方为五节文字报告。
+  6. 点击「导出 Excel」「导出 CSV」「存 SVG」「存 PNG」会弹出原生「另存为」窗口保存文件。
+  7. 切换到「回补点突变 (Mut-F / Mut-R)」标签页，输入 CDS 单点突变位点（如 125C>G 或简写 125G）即可生成等长重叠点突变引物。
+
+【命令行模式（可选）】
+  如果在安装时勾选了「将命令行工具添加到用户 PATH」，可直接运行：
+    primer-designer genomes list
+    primer-designer genomes add --name "物种名" --genome a.fa.gz --annotation a.gff3.gz --copy --activate
+    primer-designer design --marker HTK FG2G33560
+    primer-designer mutate --gene FG2G33560 --muts 125C>G
+    primer-designer serve    # 浏览器/本地 HTTP 服务模式
+
+【热力学引擎说明】
+  v2.0 使用 Rust 重构并静态内置 libprimer3 (primer3 2.4.0)，不再依赖 Python 或外部 C 扩展，
+  计算结果与原 primer3 口径一致，不会在 Windows 上触发扩展加载崩溃。
+  若需自定义设计规则或添加第三种筛选标记盒（如 NAT / bar），请将 config.json.example 复制为
+  config.json 放到程序目录（或 %LOCALAPPDATA%\primer-designer\config.json）后按需修改。
+
+【重要提醒】
+  · 本工具的「特异性」使用全基因组 8-mer 精确种子扫描（3' 末 8 nt 零错配 + 全程 ≤2 错配），
+    不等于 BLAST。下单前请点击「复制全部引物序列」（不含接头），贴到 NCBI Primer-BLAST 复核。
+  · 转化子判读以 5F–6R 无带为主判据；7F–8R 产物较长时请使用长片段高保真酶并延长延伸时间。
+  · 若目标基因与邻基因紧邻或涉及邻基因 UTR，建议补测邻基因 RT-qPCR 并做目标基因回补实验。

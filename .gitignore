@@ -1,0 +1,9 @@
+/target/
+/dist/
+/*.exe
+/*.dll
+/data/genomes.json
+/data/custom/
+/config.json
+/网址.txt
+*.log

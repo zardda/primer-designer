@@ -1,0 +1,67 @@
+name: Build Installers
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-macos-arm64:
+    name: macOS Apple Silicon (DMG & PKG)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - name: Run integration tests
+        run: cargo test --release --target aarch64-apple-darwin
+
+      - name: Build .app, .dmg, and .pkg
+        run: bash installer/macos/build_macos_dmg.sh --pkg
+
+      - name: Upload macOS installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: PrimerDesigner-macOS-arm64
+          path: |
+            dist/PrimerDesigner-2.0.0-macOS-arm64.dmg
+            dist/PrimerDesigner-2.0.0-macOS-arm64.pkg
+
+  build-windows-x64:
+    name: Windows x64 (Inno Setup)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run integration tests
+        run: cargo test --release
+
+      - name: Build release binaries
+        run: |
+          cargo build --release
+          Copy-Item target\release\primer-designer-gui.exe . -Force
+          Copy-Item target\release\primer-designer.exe . -Force
+          $dll = Get-ChildItem target\release\build -Recurse -Filter "WebView2Loader.dll" | Where-Object { $_.FullName -match "\\x64\\" } | Select-Object -First 1 -ExpandProperty FullName
+          if ($dll) { Copy-Item $dll . -Force }
+
+      - name: Compile Inno Setup installer
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y
+          }
+          & $iscc installer\setup.iss
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: PrimerDesigner-Windows-x64
+          path: dist/PrimerDesigner-2.0.0-Windows-x64-Setup.exe
