@@ -35,8 +35,10 @@
 
 #### 桌面客户端
 
-- **Windows x64**：运行 `PrimerDesigner-2.0.0-Windows-x64-Setup.exe` 完成安装，双击桌面或开始菜单中的「敲除引物设计工具」启动。
-- **macOS Apple Silicon（M 芯片）**：在 GitHub Actions 的 **Build Installers** 工作流运行页面下载 `PrimerDesigner-macOS-arm64` 产物，解压后安装 `PrimerDesigner-2.0.0-macOS-arm64.dmg` 或 `.pkg`。
+前往 [GitHub Releases](https://github.com/zardda/primer-designer/releases) 下载对应平台安装包：
+
+- **Windows x64**：下载并运行 `PrimerDesigner-2.0.0-Windows-x64-Setup.exe` 完成安装，双击桌面或开始菜单中的「敲除引物设计工具」启动。
+- **macOS Apple Silicon（M 芯片）**：下载并安装 `PrimerDesigner-2.0.0-macOS-arm64.dmg` 或 `PrimerDesigner-2.0.0-macOS-arm64.pkg`。
 
 #### 命令行模式（CLI）
 
@@ -115,8 +117,10 @@ This project is a **Rust v2.0 rewrite/refactoring** of the open-source tool [Hai
 
 #### Desktop Application
 
-- **Windows x64**: Run `PrimerDesigner-2.0.0-Windows-x64-Setup.exe` and launch from the Desktop or Start Menu shortcut.
-- **macOS Apple Silicon (M-series)**: Download the `PrimerDesigner-macOS-arm64` artifact from the **Build Installers** workflow in GitHub Actions, and install `PrimerDesigner-2.0.0-macOS-arm64.dmg` or `.pkg`.
+Download the installer for your platform from [GitHub Releases](https://github.com/zardda/primer-designer/releases):
+
+- **Windows x64**: Download and run `PrimerDesigner-2.0.0-Windows-x64-Setup.exe`, then launch from the Desktop or Start Menu shortcut.
+- **macOS Apple Silicon (M-series)**: Download and install `PrimerDesigner-2.0.0-macOS-arm64.dmg` or `PrimerDesigner-2.0.0-macOS-arm64.pkg`.
 
 #### Command-Line Interface (CLI)
 

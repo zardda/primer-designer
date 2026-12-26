@@ -63,12 +63,22 @@ echo "==> Creating DMG installer: ${DMG_PATH}"
 mkdir -p "${DMG_STAGE}"
 cp -R "${APP_BUNDLE}" "${DMG_STAGE}/"
 ln -s /Applications "${DMG_STAGE}/Applications"
-hdiutil create \
-    -volname "${APP_NAME} v2.0" \
-    -srcfolder "${DMG_STAGE}" \
-    -ov \
-    -format UDZO \
-    "${DMG_PATH}"
+for attempt in 1 2 3; do
+    if hdiutil create \
+        -volname "${APP_NAME} v2.0" \
+        -srcfolder "${DMG_STAGE}" \
+        -ov \
+        -format UDZO \
+        "${DMG_PATH}"; then
+        break
+    fi
+    if [[ "${attempt}" -eq 3 ]]; then
+        echo "ERROR: hdiutil create failed after 3 attempts" >&2
+        exit 1
+    fi
+    echo "hdiutil busy, retrying (${attempt}/3)..."
+    sleep 3
+done
 rm -rf "${DMG_STAGE}"
 
 if [[ "${BUILD_PKG}" -eq 1 ]]; then
